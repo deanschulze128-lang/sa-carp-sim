@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <title>SA Carp Sim</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <!-- Background Photo (falls back to CSS Highveld misty gradient if missing) -->
+    <img id="bg-photo" src="assets/dam-vaal.jpg" alt="" onerror="this.style.display='none'" />
+    <div id="water-shimmer"></div>
+
+    <!-- Real-time Canvas for Bent Rod & Golden Line -->
+    <canvas id="rod-canvas"></canvas>
+
+    <!-- Top-Left Exit / Reset -->
+    <button id="btn-close" class="circle-btn top-left" title="Reset Cast">✕</button>
+
+    <!-- Top-Right Info / Stats -->
+    <button id="btn-info" class="circle-btn top-right" title="Trophy Log">?</button>
+
+    <!-- Top-Center Line Tension Bar -->
+    <div id="tension-hud">
+      <div class="tension-track">
+        <div id="tension-fill"></div>
+        <div id="tension-marker"></div>
+      </div>
+      <div id="tension-label">LINE TENSION · <span id="dist-readout">0 m</span> out</div>
+    </div>
+
+    <!-- Mid-Left Drag Slider -->
+    <div id="drag-hud">
+      <div id="drag-label">Drag <span id="drag-value">6.5</span> kg &lsaquo; looser · tighter &rsaquo;</div>
+      <div class="drag-track" id="drag-track">
+        <div class="drag-notches" id="drag-notches"></div>
+        <div id="drag-fill"></div>
+        <input type="range" id="drag-slider" min="1" max="10" step="0.5" value="6.5" aria-label="Drag setting" />
+      </div>
+    </div>
+
+    <!-- Bottom-Left Rod Pump Pad -->
+    <div id="rod-pad">
+      <div class="pad-title">rod</div>
+      <div class="pad-sub" id="rod-pad-sub">pull down to lift</div>
+    </div>
+
+    <!-- Contextual Prompt above Reel -->
+    <div id="action-prompt">HOLD REEL TO CAST</div>
+
+    <!-- Bottom-Right Spinning Reel -->
+    <div id="reel-ring">
+      <div id="reel-wheel">
+        <img id="reel-photo" src="assets/reel.png" alt="Reel" onerror="this.style.display='none'; document.getElementById('reel-fallback').style.display='block';" />
+        <svg id="reel-fallback" viewBox="0 0 120 120" style="display:none;">
+          <circle cx="60" cy="60" r="54" fill="#1d2022" stroke="#6c7075" stroke-width="4" />
+          <circle cx="60" cy="60" r="38" fill="none" stroke="#484c50" stroke-width="6" stroke-dasharray="10 6" />
+          <circle cx="60" cy="60" r="18" fill="#2e3236" stroke="#9aa0a6" stroke-width="3" />
+          <line x1="60" y1="60" x2="28" y2="28" stroke="#b0b5ba" stroke-width="7" stroke-linecap="round" />
+          <circle cx="24" cy="24" r="9" fill="#181a1c" stroke="#8a8f94" stroke-width="2" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Catch Trophy Overlay -->
+    <div id="catch-modal" class="hidden">
+      <div class="modal-card">
+        <div class="modal-badge">LANDED!</div>
+        <h2 id="catch-species">Common Carp</h2>
+        <div id="catch-weight">8.4 kg</div>
+        <div id="catch-pb" class="pb-tag">NEW PB</div>
+        <div id="catch-reward">+R240 · Total R<span id="total-rands">0</span></div>
+        <button id="btn-cast-again" class="primary-btn">Cast Again</button>
+      </div>
+    </div>
+
+    <!-- Trophy Log Overlay -->
+    <div id="info-modal" class="hidden">
+      <div class="modal-card">
+        <h2>SA Carp Sim — Log</h2>
+        <div id="stats-summary"></div>
+        <p class="hint">Drag down on the <b>rod</b> pad when STUCK to pump the fish loose. Spin or hold the metallic reel to bring it in while keeping tension out of the red.</p>
+        <button id="btn-close-info" class="primary-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

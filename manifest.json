@@ -1,0 +1,9 @@
+{
+  "name": "SA Carp Sim",
+  "short_name": "SA Carp",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1a1f1c",
+  "theme_color": "#1a1f1c"
+}
