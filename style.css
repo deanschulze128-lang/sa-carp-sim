@@ -366,3 +366,25 @@ html, body {
   font-weight: 800;
   cursor: pointer;
 }
+
+.top-left { left: max(16px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); }
+.top-right { right: max(16px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); }
+#drag-hud { left: max(16px, env(safe-area-inset-left)); }
+#rod-pad { left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); }
+#reel-ring, #action-prompt { right: max(20px, env(safe-area-inset-right)); }
+
+#rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #151816;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  #rotate-overlay { display: flex; }
+}

@@ -349,3 +349,32 @@ function loop(now) {
 
 actionPrompt.textContent = 'TAP REEL TO CAST';
 requestAnimationFrame(loop);
+
+const venues = {
+  vaal: { name: 'Vaal Dam', skyTop: '#4c5154', horizon: '#c9b79c', water: '#c8cec5', biteMult: 1.0 },
+  bloemhof: { name: 'Bloemhof', skyTop: '#5b5248', horizon: '#d8b48a', water: '#c7beae', biteMult: 1.15 },
+  loskop: { name: 'Loskop', skyTop: '#3e4d4a', horizon: '#a8b5a6', water: '#b4c2ba', biteMult: 0.95 }
+};
+
+const ripples = [];
+function spawnRipple(x, y, strength = 1) {
+  ripples.push({ x, y, r: 4, maxR: 55 * strength, alpha: 0.65 * strength });
+}
+
+function drawRipples(dt, w, h) {
+  const waterY = h * 0.42;
+  for (let i = ripples.length - 1; i >= 0; i--) {
+    const rp = ripples[i];
+    rp.r += dt * 42;
+    rp.alpha -= dt * 0.45;
+    if (rp.alpha <= 0 || rp.r > rp.maxR) {
+      ripples.splice(i, 1);
+      continue;
+    }
+    ctx.beginPath();
+    ctx.ellipse(rp.x, waterY + (rp.y - waterY) * 0.35, rp.r * 1.8, rp.r * 0.32, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(255, 255, 255, ${rp.alpha.toFixed(3)})`;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+}
